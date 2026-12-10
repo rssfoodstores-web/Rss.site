@@ -16,13 +16,13 @@ export default function MobileDownloadPage() {
           Download the Android app to browse products, manage your cart, place orders, and use your RSS Foods account from your phone.
         </p>
         <a
-          href="/rss-foods-mobile.apk"
+          href="/rss-foods-mobile.zip"
           download
           className="inline-flex w-full items-center justify-center rounded-2xl bg-[#f58220] px-6 py-4 text-lg font-bold text-white transition hover:bg-[#d96d12]"
         >
           Download Android app
         </a>
-        <p className="mt-4 text-xs text-slate-500">Android APK · Allow installation from this source when prompted.</p>
+        <p className="mt-4 text-xs text-slate-500">Android download · Open the ZIP, extract the APK, then allow installation from this source when prompted.</p>
         <Link href="/" className="mt-8 inline-block text-sm font-semibold text-[#a44b1c] hover:underline">
           Back to RSS Foods
         </Link>
@@ -30,3 +30,5 @@ export default function MobileDownloadPage() {
     </main>
   );
 }
+
+
