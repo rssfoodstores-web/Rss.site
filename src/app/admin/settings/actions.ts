@@ -64,6 +64,9 @@ export async function getSettings() {
         .order("key")
 
     if (error) throw new Error(error.message)
+    if (!data.some((setting) => setting.key === "role_registration_settings")) {
+        data.push({ key: "role_registration_settings", value: { allow_multiple_roles: true }, description: "Allow a customer to register for more than one operational role." })
+    }
     return data
 }
 
@@ -76,8 +79,7 @@ export async function updateSetting(key: string, value: Json) {
 
     const { error } = await supabase
         .from("app_settings")
-        .update({ value })
-        .eq("key", key)
+        .upsert({ key, value }, { onConflict: "key" })
 
     if (error) throw new Error(error.message)
 

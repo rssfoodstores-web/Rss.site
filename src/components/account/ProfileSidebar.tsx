@@ -200,8 +200,11 @@ export function ProfileSidebar({ className }: ProfileSidebarProps) {
         [workspaceStatuses]
     )
     const visibleAccountItems = useMemo(
-        () => accountItems.filter((item) => item.href !== "/account/password" || canUpdateAccountPassword(user)),
-        [user]
+        () => accountItems.filter((item) => {
+            if (pathname === "/account/profile" && item.href === "/account/referrals") return false
+            return item.href !== "/account/password" || canUpdateAccountPassword(user)
+        }),
+        [pathname, user]
     )
 
     const withNotificationBadge = useCallback((item: NavItem): NavItem => {
@@ -237,7 +240,7 @@ export function ProfileSidebar({ className }: ProfileSidebarProps) {
                 icon: MessageSquare,
                 matchHrefs: messageMatchHrefs.filter((href) => href !== messagesHref),
             },
-            { label: "Wallet", href: "/account/wallet", icon: Wallet },
+            ...(pathname === "/account/profile" ? [] : [{ label: "Wallet", href: "/account/wallet", icon: Wallet }]),
             {
                 label: "Notifications",
                 href: "/account/notifications",

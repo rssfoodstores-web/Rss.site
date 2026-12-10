@@ -9,9 +9,10 @@ type AppRole = "customer" | "merchant" | "rider" | "admin" | "agent" | "supa_adm
 
 interface RoleManagementProps {
     currentRoles: AppRole[]
+    allowMultipleRoles?: boolean
 }
 
-export function RoleManagement({ currentRoles }: RoleManagementProps) {
+export function RoleManagement({ currentRoles, allowMultipleRoles = true }: RoleManagementProps) {
     const availableRoles: { role: AppRole; label: string; icon: LucideIcon; desc: string }[] = [
         { role: "merchant", label: "Become a Merchant", icon: Store, desc: "Sell your products on RSS Foods." },
         { role: "agent", label: "Become an Agent", icon: Users, desc: "Earn commissions by referring customers." },
@@ -29,6 +30,9 @@ export function RoleManagement({ currentRoles }: RoleManagementProps) {
         agent: "/join/agent/register",
         rider: "/join/rider/register",
     }
+
+    const hasOperationalRole = currentRoles.some((role) => ["merchant", "agent", "rider"].includes(role))
+    if (!allowMultipleRoles && hasOperationalRole) return null
 
     return (
         <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden shadow-sm col-span-1 md:col-span-2 lg:col-span-3">

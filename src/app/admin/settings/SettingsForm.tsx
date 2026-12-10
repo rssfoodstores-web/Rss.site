@@ -16,6 +16,10 @@ function getNumericSettingValue(value: Json) {
     return typeof value === "number" ? value : Number(value ?? 0)
 }
 
+function getAllowMultipleRoles(value: Json) {
+    return Boolean(value && typeof value === "object" && !Array.isArray(value) && (value as Record<string, unknown>).allow_multiple_roles !== false)
+}
+
 export function SettingsForm({ initialSettings }: { initialSettings: Setting[] }) {
     const [settings, setSettings] = useState(initialSettings)
     const [loading, setLoading] = useState<string | null>(null)
@@ -32,6 +36,23 @@ export function SettingsForm({ initialSettings }: { initialSettings: Setting[] }
             )))
         } catch (error) {
             toast.error("Failed to update setting")
+            console.error(error)
+        } finally {
+            setLoading(null)
+        }
+    }
+
+    const handleRoleModeSave = async (allowMultipleRoles: boolean) => {
+        const key = "role_registration_settings"
+        setLoading(key)
+        try {
+            await updateSetting(key, { allow_multiple_roles: allowMultipleRoles })
+            toast.success("Role registration setting updated")
+            setSettings((prev) => prev.map((setting) => setting.key === key
+                ? { ...setting, value: { allow_multiple_roles: allowMultipleRoles } }
+                : setting))
+        } catch (error) {
+            toast.error("Failed to update role registration setting")
             console.error(error)
         } finally {
             setLoading(null)
@@ -66,7 +87,19 @@ export function SettingsForm({ initialSettings }: { initialSettings: Setting[] }
                         </p>
                     </div>
 
-                    <div className="flex gap-2">
+                    {setting.key === "role_registration_settings" ? <button
+                        type="button"
+                        role="switch"
+                        aria-checked={getAllowMultipleRoles(setting.value)}
+                        disabled={loading === setting.key}
+                        onClick={() => void handleRoleModeSave(!getAllowMultipleRoles(setting.value))}
+                        className={`relative inline-flex min-h-11 w-full items-center justify-between rounded-xl border px-4 text-left text-sm font-semibold transition ${getAllowMultipleRoles(setting.value) ? "border-[#F58220] bg-orange-50 text-orange-900 dark:bg-orange-950/30 dark:text-orange-200" : "border-gray-200 bg-gray-50 text-gray-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-gray-200"}`}
+                    >
+                        <span>{getAllowMultipleRoles(setting.value) ? "Multiple roles allowed" : "One role per account"}</span>
+                        <span aria-hidden="true" className={`h-6 w-11 rounded-full p-1 transition ${getAllowMultipleRoles(setting.value) ? "bg-[#F58220]" : "bg-gray-300 dark:bg-zinc-600"}`}>
+                            <span className={`block h-4 w-4 rounded-full bg-white transition ${getAllowMultipleRoles(setting.value) ? "translate-x-5" : "translate-x-0"}`} />
+                        </span>
+                    </button> : <div className="flex gap-2">
                         <input
                             type="number"
                             className="flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm focus:border-[#F58220] focus:outline-none focus:ring-2 focus:ring-[#F58220]/20 dark:border-zinc-700 dark:bg-zinc-800"
@@ -92,7 +125,7 @@ export function SettingsForm({ initialSettings }: { initialSettings: Setting[] }
                                 </div>
                             )}
                         </div>
-                    </div>
+                    </div>}
                 </div>
             ))}
         </div>
