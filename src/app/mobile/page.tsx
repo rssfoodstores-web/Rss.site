@@ -16,13 +16,18 @@ export default function MobileDownloadPage() {
           Download the Android app to browse products, manage your cart, place orders, and use your RSS Foods account from your phone.
         </p>
         <a
-          href="/rss-foods-mobile.zip"
+          href="/rss-foods-mobile.apk"
           download
           className="inline-flex w-full items-center justify-center rounded-2xl bg-[#f58220] px-6 py-4 text-lg font-bold text-white transition hover:bg-[#d96d12]"
         >
-          Download Android app
+          Download Android APK
         </a>
-        <p className="mt-4 text-xs text-slate-500">Android download · Open the ZIP, extract the APK, then allow installation from this source when prompted.</p>
+        <p className="mt-4 text-xs text-slate-500">
+          Open the downloaded APK to install RSS Foods. If Android asks, allow your browser to install it.
+        </p>
+        <p className="mt-2 text-xs text-slate-500">
+          If you installed the earlier development build, uninstall that version before installing this release.
+        </p>
         <Link href="/" className="mt-8 inline-block text-sm font-semibold text-[#a44b1c] hover:underline">
           Back to RSS Foods
         </Link>
