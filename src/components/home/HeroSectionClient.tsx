@@ -78,7 +78,7 @@ function renderBackgroundMedia(slide: HeroSlide, reduceMotion: boolean) {
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 58vw"
-            className="object-cover object-center md:object-right"
+            className="object-contain object-left"
             priority
         />
     )
